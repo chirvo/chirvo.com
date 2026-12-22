@@ -65,7 +65,7 @@ const t = {
         title: "Founder & Owner",
         org: "One Click Hermes · oneclickhermes.com",
         body:
-          "Designing, building and running One Click Hermes: managed hosting for the open-source Hermes Agent on a dedicated Linux VM per customer, bring your own key. Product, front end, the Cloudflare Worker and D1 control plane, Stripe billing, and the Contabo provisioning pipeline.",
+          "Designing, building and running One Click Hermes: managed hosting for the open-source Hermes Agent on a dedicated Linux VM per customer, bring your own key. Product, front end, billing, a Workers control plane, and the automated server provisioning behind it.",
         current: true,
       },
       {
@@ -230,7 +230,7 @@ const t = {
         title: "Fundador y Propietario",
         org: "One Click Hermes · oneclickhermes.com",
         body:
-          "Diseño, construyo y opero One Click Hermes: hosting gestionado para el agente open-source Hermes sobre una VM Linux dedicada por cliente, con tu propia clave. Producto, front end, el plano de control con Cloudflare Workers y D1, facturación con Stripe y la tubería de aprovisionamiento en Contabo.",
+          "Diseño, construyo y opero One Click Hermes: hosting gestionado para el agente open-source Hermes sobre una VM Linux dedicada por cliente, con tu propia clave. Producto, front end, facturación, un plano de control en Workers y el aprovisionamiento automático de servidores.",
         current: true,
       },
       {
