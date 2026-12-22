@@ -6,8 +6,9 @@ const lang = ref("en");
 const t = {
   en: {
     nav: { work: "Work", experience: "Experience", skills: "Skills", contact: "Contact" },
-    available: "Founder of One Click Hermes · full time",
-    role: "Founder, One Click Hermes · Full-Stack · Linux Specialist",
+    available: "Mastermind of One Click Hermes · full time",
+    rolePre: "Founder,",
+    rolePost: "· Full-Stack · Linux Specialist",
     pitch:
       "I design and ship systems end to end — from the Linux server in the rack to the screen in your hand. Twenty years of turning tangled technical problems into things that just run.",
     ctaWork: "See the work",
@@ -170,8 +171,9 @@ const t = {
   },
   es: {
     nav: { work: "Trabajo", experience: "Trayectoria", skills: "Herramientas", contact: "Contacto" },
-    available: "Fundador de One Click Hermes · a tiempo completo",
-    role: "Fundador, One Click Hermes · Full-Stack · Especialista Linux",
+    available: "Mente maestra de One Click Hermes · a tiempo completo",
+    rolePre: "Fundador,",
+    rolePost: "· Full-Stack · Especialista Linux",
     pitch:
       "Diseño y entrego sistemas de extremo a extremo — desde el servidor Linux en el rack hasta la pantalla en tu mano. Veinte años convirtiendo problemas técnicos enredados en cosas que simplemente funcionan.",
     ctaWork: "Ver el trabajo",
@@ -415,7 +417,13 @@ onBeforeUnmount(() => {
           <div class="hero-copy">
             <a class="availability" href="https://oneclickhermes.com" target="_blank" rel="noopener"><span class="pip" />{{ c().available }}</a>
             <h1>Irving<br />Bermúdez<span class="dot">.</span></h1>
-            <p class="role">{{ c().role }}</p>
+            <p class="role">
+              <span class="role-text">
+                {{ c().rolePre }}
+                <a href="https://oneclickhermes.com" target="_blank" rel="noopener">One Click Hermes</a>
+                {{ c().rolePost }}
+              </span>
+            </p>
             <p class="pitch">{{ c().pitch }}</p>
             <div class="actions">
               <a href="#work" class="btn btn-primary">{{ c().ctaWork }}</a>

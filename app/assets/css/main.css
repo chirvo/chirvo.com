@@ -306,15 +306,25 @@ a.availability:hover {
   color: var(--base00);
   margin: 0 0 1.5rem;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.8rem;
 }
+.hero .role-text { min-width: 0; }
+.hero .role a {
+  color: var(--base02);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--coral-400) 70%, transparent);
+}
+.hero .role a:hover { color: var(--coral-600); text-decoration-color: var(--coral-400); }
 .hero .role::before {
   content: "";
   width: 1.9rem;
   height: 1px;
   background: var(--coral-400);
   flex: 0 0 auto;
+  margin-top: 0.58em;
 }
 
 .hero p.pitch {
@@ -795,4 +805,8 @@ a.availability:hover {
   outline: 2px solid var(--coral-500);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+  .availability { font-size: 0.68rem; padding: 0.34rem 0.78rem; letter-spacing: 0; gap: 0.5rem; }
 }
