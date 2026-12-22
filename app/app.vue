@@ -371,6 +371,7 @@ onMounted(() => {
   const nodes = document.querySelectorAll("[data-reveal]");
   if (reduce || !("IntersectionObserver" in window)) {
     nodes.forEach((n) => n.classList.add("in"));
+    setupContactFx();
     return;
   }
   revealObserver = new IntersectionObserver(
@@ -386,9 +387,59 @@ onMounted(() => {
   );
   document.documentElement.classList.add("reveal-ready");
   nodes.forEach((n) => revealObserver.observe(n));
+  setupContactFx();
 });
+let contactCleanup;
+function setupContactFx() {
+  const root = document.documentElement;
+  const stage = document.querySelector(".contact-stage");
+  if (!stage) return;
+  const mq = window.matchMedia("(min-width: 981px) and (prefers-reduced-motion: no-preference)");
+  let raf = 0;
+  const prev = document.querySelector("#skills");
+  const update = () => {
+    raf = 0;
+    if (!root.classList.contains("fx-contact")) return;
+    const vh = window.innerHeight;
+    const r = stage.getBoundingClientRect();
+    // entry: stage travels from the bottom of the viewport to the top (100vh)
+    const pIn = Math.min(1, Math.max(0, (vh - r.top) / vh));
+    // hold: the extra 70vh the stage stays pinned before the footer follows
+    const range = Math.max(1, r.height - vh);
+    const pHold = Math.min(1, Math.max(0, -r.top / range));
+    stage.style.setProperty("--in", pIn.toFixed(4));
+    stage.style.setProperty("--hold", pHold.toFixed(4));
+    if (prev) {
+      const b = Math.min(1, Math.max(0, (pIn - 0.35) / 0.65));
+      prev.style.setProperty("--c-blur", b.toFixed(4));
+    }
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+  const enable = () => {
+    if (mq.matches) {
+      root.classList.add("fx-contact");
+      update();
+    } else {
+      root.classList.remove("fx-contact");
+      stage.style.removeProperty("--in");
+      stage.style.removeProperty("--hold");
+      if (prev) prev.style.removeProperty("--c-blur");
+    }
+  };
+  enable();
+  if (mq.addEventListener) mq.addEventListener("change", enable); else mq.addListener(enable);
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  contactCleanup = () => {
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", schedule);
+    if (mq.removeEventListener) mq.removeEventListener("change", enable); else mq.removeListener(enable);
+    root.classList.remove("fx-contact");
+  };
+}
 onBeforeUnmount(() => {
   if (revealObserver) revealObserver.disconnect();
+  if (contactCleanup) contactCleanup();
 });
 </script>
 
@@ -531,8 +582,10 @@ onBeforeUnmount(() => {
 
     <!-- Contact -->
     <section id="contact" class="contact-section">
-      <div class="wrap">
-        <div class="contact-card" data-reveal>
+      <div class="contact-stage">
+        <div class="contact-pin">
+          <div class="wrap">
+            <div class="contact-card">
           <div class="contact-copy">
             <p class="eyebrow">{{ c().contactKicker }}</p>
             <h2>{{ c().contactTitle }}</h2>
@@ -560,6 +613,8 @@ onBeforeUnmount(() => {
                 </svg>
                 <span>GitHub</span>
               </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

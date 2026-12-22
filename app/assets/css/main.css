@@ -737,6 +737,47 @@ a.availability:hover {
   color: #fdf6e3;
 }
 
+/* ---------- contact finale: scroll-driven takeover (added by JS) ---------- */
+
+.contact-stage { position: relative; }
+.contact-pin { position: relative; }
+
+.fx-contact .contact-section {
+  padding: 0;
+  scroll-margin-top: 0;
+}
+.fx-contact .contact-stage { height: 170vh; }
+.fx-contact .contact-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 9vh;
+  overflow: clip;
+}
+.fx-contact .contact-pin > .wrap { width: 100%; }
+.fx-contact .contact-card {
+  min-height: 70vh;
+  align-items: center;
+  transform: translate3d(0, calc((1 - var(--in, 0)) * 46vh - var(--hold, 0) * 1.5vh), 0)
+    scale(calc(0.94 + var(--in, 0) * 0.06));
+  opacity: calc(0.35 + var(--in, 0) * 0.65);
+  will-change: transform, opacity;
+}
+.fx-contact .contact-card::before {
+  transform: translate3d(calc(var(--hold, 0) * -46px), calc(var(--hold, 0) * 34px), 0)
+    scale(calc(1 + var(--hold, 0) * 0.08));
+}
+.fx-contact .contact-card::after {
+  transform: translate3d(calc(var(--hold, 0) * 34px), calc(var(--hold, 0) * -22px), 0)
+    scale(calc(1 + var(--hold, 0) * 0.1));
+}
+.fx-contact #skills {
+  filter: blur(calc(var(--c-blur, 0) * 5px));
+  opacity: calc(1 - var(--c-blur, 0) * 0.18);
+}
+
 /* ---------- footer ---------- */
 
 .site-footer {
