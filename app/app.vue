@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 
 const lang = ref("en");
 
@@ -437,6 +437,21 @@ function setupContactFx() {
     root.classList.remove("fx-contact");
   };
 }
+/* Switching language replaces keyed v-for rows, so the new nodes are not yet
+   observed by the reveal IntersectionObserver. Re-arm them after the DOM swap:
+   anything already on screen shows at once, the rest reveals on scroll. */
+watch(lang, async () => {
+  await nextTick();
+  const fresh = document.querySelectorAll("[data-reveal]:not(.in)");
+  fresh.forEach((n) => {
+    if (!revealObserver) { n.classList.add("in"); return; }
+    const r = n.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.94) n.classList.add("in");
+    else revealObserver.observe(n);
+  });
+  // also re-measure the contact finale in case the new copy changed heights
+  window.dispatchEvent(new Event("resize"));
+});
 onBeforeUnmount(() => {
   if (revealObserver) revealObserver.disconnect();
   if (contactCleanup) contactCleanup();
