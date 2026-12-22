@@ -23,14 +23,25 @@ export default defineNuxtConfig({
         },
         { name: "theme-color", content: "#fdf6e3" },
         { property: "og:type", content: "website" },
-        { property: "og:title", content: "Irving Bermúdez — Full-Stack Engineer & Linux Specialist" },
+        { property: "og:site_name", content: "Irving Bermúdez" },
+        { property: "og:url", content: "https://chirvo.com/" },
+        { property: "og:title", content: "Irving Bermúdez — Front End Engineer, Full-Stack & Linux Specialist" },
         {
           property: "og:description",
           content:
             "20+ years of high-availability systems: Linux, distributed systems, cloud, and the whole stack in between.",
         },
-        { property: "og:image", content: "/images/irving.jpg" },
-        { name: "twitter:card", content: "summary" },
+        { property: "og:image", content: "https://chirvo.com/og-image.png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "Irving Bermúdez — Front End Engineer, Full-Stack & Linux Specialist" },
+        {
+          name: "twitter:description",
+          content:
+            "20+ years of high-availability systems: Linux, distributed systems, cloud, and the whole stack in between.",
+        },
+        { name: "twitter:image", content: "https://chirvo.com/og-image.png" },
       ],
       link: [
         { rel: "canonical", href: "https://chirvo.com/" },
@@ -38,6 +49,7 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "preload", as: "image", href: "/images/irving.jpg" },
+        { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/newsreader.woff2", crossorigin: "anonymous" },
       ],
     },
   },

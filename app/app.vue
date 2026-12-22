@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
 
 const lang = ref("en");
 
@@ -322,12 +322,58 @@ const t = {
 
 const c = () => t[lang.value];
 
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Irving Bermúdez",
+        url: "https://chirvo.com/",
+        image: "https://chirvo.com/images/irving.jpg",
+        jobTitle: "Front End Engineer",
+        worksFor: { "@type": "Organization", name: "horaizen.io" },
+        alumniOf: { "@type": "CollegeOrUniversity", name: "UCAB, Universidad Católica Andrés Bello" },
+        sameAs: ["https://www.linkedin.com/in/irvingbermudez", "https://github.com/chirvo"],
+        email: "mailto:irving@chirvo.com",
+      }),
+    },
+  ],
+});
+
 const links = {
   email: "mailto:irving@chirvo.com",
   emailText: "irving@chirvo.com",
   linkedin: "https://www.linkedin.com/in/irvingbermudez",
   github: "https://github.com/chirvo",
 };
+
+let revealObserver;
+onMounted(() => {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nodes = document.querySelectorAll("[data-reveal]");
+  if (reduce || !("IntersectionObserver" in window)) {
+    nodes.forEach((n) => n.classList.add("in"));
+    return;
+  }
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    },
+    { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+  );
+  document.documentElement.classList.add("reveal-ready");
+  nodes.forEach((n) => revealObserver.observe(n));
+});
+onBeforeUnmount(() => {
+  if (revealObserver) revealObserver.disconnect();
+});
 </script>
 
 <template>
@@ -352,24 +398,26 @@ const links = {
     <section class="hero">
       <div class="wrap">
         <div class="hero-grid">
-          <div>
+          <div class="hero-copy">
             <span class="availability"><span class="pip" />{{ c().available }}</span>
-            <h1>Irving<br />Bermúdez</h1>
+            <h1>Irving<br />Bermúdez<span class="dot">.</span></h1>
             <p class="role">{{ c().role }}</p>
             <p class="pitch">{{ c().pitch }}</p>
             <div class="actions">
               <a href="#work" class="btn btn-primary">{{ c().ctaWork }}</a>
               <a href="#contact" class="btn btn-ghost">{{ c().ctaContact }}</a>
             </div>
-            <div class="stats">
-              <div v-for="s in c().stats" :key="s.l" class="stat">
-                <span class="n">{{ s.n }}</span>
-                <span class="l">{{ s.l }}</span>
-              </div>
-            </div>
           </div>
           <div class="portrait">
-            <img src="/images/irving.jpg" alt="Irving Bermúdez" width="520" height="520" />
+            <div class="portrait-frame">
+              <img src="/images/irving.jpg" alt="Irving Bermúdez" width="604" height="1074" />
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div v-for="s in c().stats" :key="s.l" class="stat">
+            <span class="n">{{ s.n }}</span>
+            <span class="l">{{ s.l }}</span>
           </div>
         </div>
       </div>
@@ -378,15 +426,13 @@ const links = {
     <!-- About -->
     <section id="about">
       <div class="wrap about-grid">
-        <div>
+        <div class="about-head">
           <p class="eyebrow">{{ c().aboutKicker }}</p>
           <h2>{{ c().aboutTitle }}</h2>
         </div>
-        <div class="about-copy">
+        <div class="about-copy" data-reveal>
           <p v-for="(p, i) in c().about" :key="i">{{ p }}</p>
-          <p class="muted" style="font-size: 0.9375rem; margin-top: 1.5rem">
-            {{ c().eduLine }}
-          </p>
+          <p class="muted about-edu">{{ c().eduLine }}</p>
         </div>
       </div>
     </section>
@@ -394,16 +440,21 @@ const links = {
     <!-- Work -->
     <section id="work">
       <div class="wrap">
-        <p class="eyebrow">{{ c().workKicker }}</p>
-        <h2>{{ c().workTitle }}</h2>
-        <div class="cards">
-          <article v-for="p in c().projects" :key="p.title" class="card">
-            <div class="kicker">{{ p.kicker }}</div>
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.body }}</p>
-            <div class="tags">
-              <span v-for="tag in p.tags" :key="tag">{{ tag }}</span>
+        <div data-reveal>
+          <p class="eyebrow">{{ c().workKicker }}</p>
+          <h2>{{ c().workTitle }}</h2>
+        </div>
+        <div class="cases">
+          <article v-for="(p, i) in c().projects" :key="p.title" class="case" data-reveal>
+            <div class="case-index">{{ (i + 1).toString().padStart(2, "0") }}</div>
+            <div class="case-main">
+              <div class="kicker">{{ p.kicker }}</div>
+              <h3>{{ p.title }}</h3>
+              <div class="tags">
+                <span v-for="tag in p.tags" :key="tag">{{ tag }}</span>
+              </div>
             </div>
+            <p class="case-body">{{ p.body }}</p>
           </article>
         </div>
       </div>
@@ -411,32 +462,42 @@ const links = {
 
     <!-- Experience -->
     <section id="experience">
-      <div class="wrap">
-        <p class="eyebrow">{{ c().expKicker }}</p>
-        <h2>{{ c().expTitle }}</h2>
-        <div class="timeline">
-          <article
-            v-for="j in c().jobs"
-            :key="j.when + j.title"
-            class="job"
-            :class="{ current: j.current }"
-          >
-            <div class="when">{{ j.when }}</div>
-            <h3>{{ j.title }}</h3>
-            <div class="org">{{ j.org }}</div>
-            <p>{{ j.body }}</p>
-          </article>
+      <div class="wrap exp-grid">
+        <div class="exp-head" data-reveal>
+          <p class="eyebrow">{{ c().expKicker }}</p>
+          <h2>{{ c().expTitle }}</h2>
+        </div>
+        <div>
+          <div class="jobs">
+            <article
+              v-for="j in c().jobs"
+              :key="j.when + j.title"
+              class="job"
+              :class="{ current: j.current }"
+              data-reveal
+            >
+              <div class="when">{{ j.when }}</div>
+              <div class="job-main">
+                <h3>{{ j.title }}</h3>
+                <div class="org">{{ j.org }}</div>
+                <p>{{ j.body }}</p>
+              </div>
+            </article>
+          </div>
+          <p class="edu" data-reveal>{{ c().eduLine }}</p>
         </div>
       </div>
     </section>
 
     <!-- Skills -->
     <section id="skills">
-      <div class="wrap">
-        <p class="eyebrow">{{ c().skillsKicker }}</p>
-        <h2>{{ c().skillsTitle }}</h2>
+      <div class="wrap skills-grid">
+        <div class="skills-head" data-reveal>
+          <p class="eyebrow">{{ c().skillsKicker }}</p>
+          <h2>{{ c().skillsTitle }}</h2>
+        </div>
         <div class="skill-groups">
-          <div v-for="g in c().skills" :key="g.title" class="skill-group">
+          <div v-for="g in c().skills" :key="g.title" class="skill-group" data-reveal>
             <h3>{{ g.title }}</h3>
             <div class="chips">
               <span v-for="s in g.items" :key="s">{{ s }}</span>
@@ -447,32 +508,38 @@ const links = {
     </section>
 
     <!-- Contact -->
-    <section id="contact">
-      <div class="wrap contact">
-        <p class="eyebrow" style="justify-content: center">{{ c().contactKicker }}</p>
-        <h2>{{ c().contactTitle }}</h2>
-        <p class="lede">{{ c().contactBody }}</p>
-        <div class="contact-links">
-          <a :href="links.email" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="2" y="4" width="20" height="16" rx="2.5" />
-              <path d="m2.5 7.5 9.5 6 9.5-6" />
-            </svg>
-            <span>{{ links.emailText }}</span>
-          </a>
-          <a :href="links.linkedin" class="btn btn-ghost" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.83v1.57h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.53c0-1.32-.03-3.02-1.85-3.02-1.85 0-2.13 1.44-2.13 2.93V21h-4z" />
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-          <a :href="links.github" class="btn btn-ghost" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z" />
-            </svg>
-            <span>GitHub</span>
-          </a>
+    <section id="contact" class="contact-section">
+      <div class="wrap">
+        <div class="contact-card" data-reveal>
+          <div class="contact-copy">
+            <p class="eyebrow">{{ c().contactKicker }}</p>
+            <h2>{{ c().contactTitle }}</h2>
+          </div>
+          <div class="contact-side">
+            <p class="lede">{{ c().contactBody }}</p>
+            <div class="contact-links">
+              <a :href="links.email" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                  <path d="m2.5 7.5 9.5 6 9.5-6" />
+                </svg>
+                <span>{{ links.emailText }}</span>
+              </a>
+              <a :href="links.linkedin" class="btn btn-ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.83v1.57h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.53c0-1.32-.03-3.02-1.85-3.02-1.85 0-2.13 1.44-2.13 2.93V21h-4z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a :href="links.github" class="btn btn-ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
