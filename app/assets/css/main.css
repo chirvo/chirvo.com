@@ -746,36 +746,41 @@ a.availability:hover {
   padding: 0;
   scroll-margin-top: 0;
 }
-.fx-contact .contact-stage { height: 170vh; }
+.fx-contact .contact-stage {
+  /* all lengths capped so a 4K-tall viewport does not turn the reveal into a void */
+  --travel: clamp(220px, 34vh, 360px);
+  height: calc(100vh + clamp(140px, 20vh, 280px));
+}
 .fx-contact .contact-pin {
   position: sticky;
   top: 0;
   height: 100vh;
   display: flex;
-  align-items: flex-start;
-  padding-top: 9vh;
+  align-items: center;
+  padding-top: clamp(84px, 9vh, 112px);
+  padding-bottom: clamp(40px, 10vh, 160px);
   overflow: clip;
 }
 .fx-contact .contact-pin > .wrap { width: 100%; }
 .fx-contact .contact-card {
-  min-height: 70vh;
+  min-height: clamp(360px, 44vh, 520px);
   align-items: center;
-  transform: translate3d(0, calc((1 - var(--in, 0)) * 46vh - var(--hold, 0) * 1.5vh), 0)
+  transform: translate3d(0, calc(var(--travel) * (1 - var(--in, 0)) - var(--hold, 0) * 10px), 0)
     scale(calc(0.94 + var(--in, 0) * 0.06));
   opacity: calc(0.35 + var(--in, 0) * 0.65);
   will-change: transform, opacity;
 }
 .fx-contact .contact-card::before {
-  transform: translate3d(calc(var(--hold, 0) * -46px), calc(var(--hold, 0) * 34px), 0)
-    scale(calc(1 + var(--hold, 0) * 0.08));
+  transform: translate3d(calc(var(--hold, 0) * -26px), calc(var(--hold, 0) * 20px), 0)
+    scale(calc(1 + var(--hold, 0) * 0.06));
 }
 .fx-contact .contact-card::after {
-  transform: translate3d(calc(var(--hold, 0) * 34px), calc(var(--hold, 0) * -22px), 0)
-    scale(calc(1 + var(--hold, 0) * 0.1));
+  transform: translate3d(calc(var(--hold, 0) * 20px), calc(var(--hold, 0) * -14px), 0)
+    scale(calc(1 + var(--hold, 0) * 0.08));
 }
 .fx-contact #skills {
-  filter: blur(calc(var(--c-blur, 0) * 5px));
-  opacity: calc(1 - var(--c-blur, 0) * 0.18);
+  filter: blur(calc(var(--c-blur, 0) * 4px));
+  opacity: calc(1 - var(--c-blur, 0) * 0.12);
 }
 
 /* ---------- footer ---------- */
