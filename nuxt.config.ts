@@ -12,34 +12,34 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "en" },
-      title: "Irving Bermúdez — Full-Stack Engineer & Linux Specialist",
+      title: "Irving Bermúdez — Founder, One Click Hermes · Full-Stack & Linux Specialist",
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
           name: "description",
           content:
-            "Full-stack engineer and Linux specialist with 20+ years designing and shipping high-availability systems, from bare metal to the browser.",
+            "Founder of One Click Hermes. Full-stack engineer and Linux specialist with 20+ years designing and shipping high-availability systems, from bare metal to the browser.",
         },
         { name: "theme-color", content: "#fdf6e3" },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Irving Bermúdez" },
         { property: "og:url", content: "https://chirvo.com/" },
-        { property: "og:title", content: "Irving Bermúdez — Front End Engineer, Full-Stack & Linux Specialist" },
+        { property: "og:title", content: "Irving Bermúdez — Founder, One Click Hermes · Full-Stack & Linux Specialist" },
         {
           property: "og:description",
           content:
-            "20+ years of high-availability systems: Linux, distributed systems, cloud, and the whole stack in between.",
+            "Founder of One Click Hermes. 20+ years of high-availability systems: Linux, distributed systems, cloud, and the whole stack in between.",
         },
         { property: "og:image", content: "https://chirvo.com/og-image.png" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: "Irving Bermúdez — Front End Engineer, Full-Stack & Linux Specialist" },
+        { name: "twitter:title", content: "Irving Bermúdez — Founder, One Click Hermes · Full-Stack & Linux Specialist" },
         {
           name: "twitter:description",
           content:
-            "20+ years of high-availability systems: Linux, distributed systems, cloud, and the whole stack in between.",
+            "Founder of One Click Hermes. 20+ years of high-availability systems: Linux, distributed systems, cloud, and the whole stack in between.",
         },
         { name: "twitter:image", content: "https://chirvo.com/og-image.png" },
       ],

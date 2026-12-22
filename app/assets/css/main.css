@@ -275,6 +275,11 @@ strong { color: var(--base02); font-weight: 600; }
   border-radius: 999px;
   margin-bottom: 1.6rem;
 }
+a.availability:hover {
+  text-decoration: none;
+  border-color: var(--coral-400);
+  background: color-mix(in srgb, var(--coral-100) 72%, #fff);
+}
 .availability .pip {
   width: 7px;
   height: 7px;

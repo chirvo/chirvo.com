@@ -6,8 +6,8 @@ const lang = ref("en");
 const t = {
   en: {
     nav: { work: "Work", experience: "Experience", skills: "Skills", contact: "Contact" },
-    available: "Currently Front End Engineer at horaizen.io",
-    role: "Front End Engineer · Full-Stack · Linux Specialist",
+    available: "Founder of One Click Hermes · full time",
+    role: "Founder, One Click Hermes · Full-Stack · Linux Specialist",
     pitch:
       "I design and ship systems end to end — from the Linux server in the rack to the screen in your hand. Twenty years of turning tangled technical problems into things that just run.",
     ctaWork: "See the work",
@@ -60,12 +60,19 @@ const t = {
     expTitle: "Twenty years, in order",
     jobs: [
       {
-        when: "Nov 2025 — Present",
+        when: "Dec 2026 — Present",
+        title: "Founder & Owner",
+        org: "One Click Hermes · oneclickhermes.com",
+        body:
+          "Designing, building and running One Click Hermes: managed hosting for the open-source Hermes Agent on a dedicated Linux VM per customer, bring your own key. Product, front end, the Cloudflare Worker and D1 control plane, Stripe billing, and the Contabo provisioning pipeline.",
+        current: true,
+      },
+      {
+        when: "Nov 2025 — Dec 2026",
         title: "Front End Engineer",
-        org: "horaizen.io · Remote",
+        org: "CAI3p0 (horaizen.io) · Remote",
         body:
           "Front end engineering on a production real estate web application in React 19 — feature planning, interaction design and implementation, plus the day-to-day maintenance that keeps a live product healthy. The stack is TypeScript and Vite 8 with MUI 9 component surfaces and data grids, MobX for state, a Lexical rich-text editor, Google Maps integration, AWS Amplify behind the API, Tailwind 4 for styling, and document export to PDF, DOCX and XLSX — held honest by Storybook, Vitest and Playwright.",
-        current: true,
       },
       {
         when: "2014 — Nov 2025",
@@ -146,7 +153,7 @@ const t = {
       },
       {
         title: "Cloud & data",
-        items: ["AWS", "AWS Amplify", "Cloudflare", "MariaDB / MySQL", "PostgreSQL", "Redis", "Encrypted backups", "Monitoring"],
+        items: ["AWS", "AWS Amplify", "Cloudflare", "Cloudflare Workers", "D1", "Stripe billing", "MariaDB / MySQL", "PostgreSQL", "Redis", "Encrypted backups", "Monitoring"],
       },
       {
         title: "Practice",
@@ -156,15 +163,15 @@ const t = {
     contactKicker: "Contact",
     contactTitle: "Let's build something that lasts",
     contactBody:
-      "Open to senior engineering roles, infrastructure work, and consulting on the problems other people have quietly given up on.",
+      "One Click Hermes is my full-time work now. I'm always glad to talk infrastructure, hard problems, and consulting on the ones other people have quietly given up on.",
     email: "Email",
     footerNote: "Built with Nuxt, Solarized Light, and far too much care.",
     rights: "Irving Bermúdez",
   },
   es: {
     nav: { work: "Trabajo", experience: "Trayectoria", skills: "Herramientas", contact: "Contacto" },
-    available: "Actualmente Ingeniero Front End en horaizen.io",
-    role: "Ingeniero Front End · Full-Stack · Especialista Linux",
+    available: "Fundador de One Click Hermes · a tiempo completo",
+    role: "Fundador, One Click Hermes · Full-Stack · Especialista Linux",
     pitch:
       "Diseño y entrego sistemas de extremo a extremo — desde el servidor Linux en el rack hasta la pantalla en tu mano. Veinte años convirtiendo problemas técnicos enredados en cosas que simplemente funcionan.",
     ctaWork: "Ver el trabajo",
@@ -217,12 +224,19 @@ const t = {
     expTitle: "Veinte años, en orden",
     jobs: [
       {
-        when: "Nov 2025 — Presente",
+        when: "Dic 2026 — Presente",
+        title: "Fundador y Propietario",
+        org: "One Click Hermes · oneclickhermes.com",
+        body:
+          "Diseño, construyo y opero One Click Hermes: hosting gestionado para el agente open-source Hermes sobre una VM Linux dedicada por cliente, con tu propia clave. Producto, front end, el plano de control con Cloudflare Workers y D1, facturación con Stripe y la tubería de aprovisionamiento en Contabo.",
+        current: true,
+      },
+      {
+        when: "Nov 2025 — Dic 2026",
         title: "Ingeniero Front End",
-        org: "horaizen.io · Remoto",
+        org: "CAI3p0 (horaizen.io) · Remoto",
         body:
           "Ingeniería front end sobre una aplicación web inmobiliaria en producción con React 19 — planificación de funcionalidades, diseño de interacción e implementación, además del mantenimiento diario que mantiene sano un producto vivo. El stack es TypeScript y Vite 8 con componentes y tablas de MUI 9, MobX para el estado, un editor de texto enriquecido Lexical, integración con Google Maps, AWS Amplify detrás de la API, Tailwind 4 para estilos y exportación de documentos a PDF, DOCX y XLSX — sostenido con Storybook, Vitest y Playwright.",
-        current: true,
       },
       {
         when: "2014 — Nov 2025",
@@ -303,7 +317,7 @@ const t = {
       },
       {
         title: "Nube y datos",
-        items: ["AWS", "AWS Amplify", "Cloudflare", "MariaDB / MySQL", "PostgreSQL", "Redis", "Respaldos cifrados", "Monitoreo"],
+        items: ["AWS", "AWS Amplify", "Cloudflare", "Cloudflare Workers", "D1", "Stripe billing", "MariaDB / MySQL", "PostgreSQL", "Redis", "Respaldos cifrados", "Monitoreo"],
       },
       {
         title: "Práctica",
@@ -313,7 +327,7 @@ const t = {
     contactKicker: "Contacto",
     contactTitle: "Construyamos algo que dure",
     contactBody:
-      "Abierto a roles senior de ingeniería, trabajo de infraestructura y consultoría sobre esos problemas que otros ya abandonaron en silencio.",
+      "One Click Hermes es ahora mi trabajo a tiempo completo. Siempre me gusta conversar de infraestructura, problemas difíciles y consultoría sobre esos que otros ya abandonaron en silencio.",
     email: "Correo",
     footerNote: "Hecho con Nuxt, Solarized Light y demasiado cuidado.",
     rights: "Irving Bermúdez",
@@ -332,8 +346,8 @@ useHead({
         name: "Irving Bermúdez",
         url: "https://chirvo.com/",
         image: "https://chirvo.com/images/irving.jpg",
-        jobTitle: "Front End Engineer",
-        worksFor: { "@type": "Organization", name: "horaizen.io" },
+        jobTitle: "Founder & Owner",
+        worksFor: { "@type": "Organization", name: "One Click Hermes", url: "https://oneclickhermes.com" },
         alumniOf: { "@type": "CollegeOrUniversity", name: "UCAB, Universidad Católica Andrés Bello" },
         sameAs: ["https://www.linkedin.com/in/irvingbermudez", "https://github.com/chirvo"],
         email: "mailto:irving@chirvo.com",
@@ -399,7 +413,7 @@ onBeforeUnmount(() => {
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="availability"><span class="pip" />{{ c().available }}</span>
+            <a class="availability" href="https://oneclickhermes.com" target="_blank" rel="noopener"><span class="pip" />{{ c().available }}</a>
             <h1>Irving<br />Bermúdez<span class="dot">.</span></h1>
             <p class="role">{{ c().role }}</p>
             <p class="pitch">{{ c().pitch }}</p>
