@@ -785,10 +785,6 @@ a.availability:hover {
   transform: translate3d(calc(var(--hold, 0) * 20px), calc(var(--hold, 0) * -14px), 0)
     scale(calc(1 + var(--hold, 0) * 0.08));
 }
-.fx-contact #skills {
-  filter: blur(calc(var(--c-blur, 0) * 4px));
-  opacity: calc(1 - var(--c-blur, 0) * 0.12);
-}
 
 /* ---------- footer ---------- */
 

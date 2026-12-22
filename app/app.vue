@@ -396,7 +396,6 @@ function setupContactFx() {
   if (!stage) return;
   const mq = window.matchMedia("(min-width: 981px) and (prefers-reduced-motion: no-preference)");
   let raf = 0;
-  const prev = document.querySelector("#skills");
   const update = () => {
     raf = 0;
     if (!root.classList.contains("fx-contact")) return;
@@ -409,10 +408,6 @@ function setupContactFx() {
     const pHold = Math.min(1, Math.max(0, -r.top / range));
     stage.style.setProperty("--in", pIn.toFixed(4));
     stage.style.setProperty("--hold", pHold.toFixed(4));
-    if (prev) {
-      const b = Math.min(1, Math.max(0, (pIn - 0.35) / 0.65));
-      prev.style.setProperty("--c-blur", b.toFixed(4));
-    }
   };
   const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
   const enable = () => {
@@ -423,7 +418,6 @@ function setupContactFx() {
       root.classList.remove("fx-contact");
       stage.style.removeProperty("--in");
       stage.style.removeProperty("--hold");
-      if (prev) prev.style.removeProperty("--c-blur");
     }
   };
   enable();
