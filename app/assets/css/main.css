@@ -727,6 +727,13 @@ a.availability:hover {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+.btn-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  justify-content: center;
+}
+.btn-icon svg { width: 1.1em; height: 1.1em; }
 .contact-card .btn-ghost {
   color: #fdf6e3;
   border-color: rgba(253, 246, 227, 0.3);
@@ -839,7 +846,8 @@ a.availability:hover {
   .job { grid-template-columns: 1fr; gap: 0.45rem; }
   .job .when { padding-top: 0; }
   .skill-groups { grid-template-columns: 1fr; }
-  .contact-links .btn { width: 100%; justify-content: center; }
+  .contact-links .btn-primary { width: 100%; justify-content: center; }
+  .contact-links .btn-icon { width: 3.25rem; flex: 0 0 auto; }
 }
 
 /* ---------- motion preferences / focus ---------- */
